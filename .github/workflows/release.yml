@@ -1,0 +1,27 @@
+name: Build skill zip
+
+on:
+  push:
+    branches: [main]
+    paths: ["grocery-shopper/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the skill
+        run: zip -r grocery-shopper.zip grocery-shopper -x '*.DS_Store'
+      - name: Publish as the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" grocery-shopper.zip \
+            --title "Grocery shopper $TAG" \
+            --notes "Download grocery-shopper.zip and upload it in Claude: Customize > Skills > + > Upload a skill." \
+            --latest
