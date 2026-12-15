@@ -7,6 +7,8 @@ Turn your meal plan into the weekly shop. Say **"do the shop for week 1"** and C
 
 It remembers what's in your larder, asks before buying things you probably have, suggests top-ups (toilet roll, mustard), and keeps a record of what you bought, so each shop is a short, fresh chat.
 
+Say **"compare Willys and ICA for week 1"** and it prices your list at each store (without touching your basket), and keeps a price log in your folder so you can see over time where your own shop is cheapest.
+
 ## See it work
 
 <!-- VIDEO: replace with the YouTube link once uploaded -->

@@ -1,6 +1,6 @@
 ---
 name: grocery-shopper
-description: Turn the household's meal plan into a supermarket shop, either filling the online basket in Claude's built-in browser (for delivery or click and collect) or writing a shopping list ordered by the store's layout (for shopping in person). Tracks the larder and past purchases. Works with any market, language or store that has a store file. Use for "set up my grocery shopper", "do the shop for week 1", "make my shopping list for ICA", "what's in the larder", "we're out of X" or "I bought X".
+description: Turn the household's meal plan into a supermarket shop, either filling the online basket in Claude's built-in browser (for delivery or click and collect) or writing a shopping list ordered by the store's layout (for shopping in person). Tracks the larder, past purchases and prices, and can compare stores. Works with any market, language or store that has a store file. Use for "set up my grocery shopper", "do the shop for week 1", "make my shopping list for ICA", "compare Willys and ICA", "what's in the larder", "we're out of X" or "I bought X".
 ---
 
 # Grocery shopper
@@ -27,10 +27,11 @@ The user's own data lives in a folder on their computer, usually called **Grocer
 - `larder.md`: what's at home (have, low or out), when each item was last bought, and how often it needs restocking.
 - `products.md`: the product chosen for each item at each store, with its id where the store has one, plus the "Never swap" list.
 - `purchases.md`: what was bought, newest first. Keep about 6 months.
+- `prices.md`: prices seen at each store, basket totals and short insights, so stores can be compared over time. Keep about 12 months.
 - Optionally, `layouts/<store>.md` in the user's folder: their own store layout, which takes priority over the one shipped with the skill.
 - Optionally, `stores/<store>.md` in the user's folder: notes on how the store's website works, which take priority over the skill's store file (see "Store notes").
 
-Read the user's files at the start of every shop, and keep them up to date, so each shop can be a fresh, short chat. Keep only what helps future shops. Don't write chat summaries or one-off details into the files.
+If a file from `templates/` is missing from their folder (for example `prices.md` after an update), copy it in. Read the user's files at the start of every shop, and keep them up to date, so each shop can be a fresh, short chat. Keep only what helps future shops. Don't write chat summaries or one-off details into the files.
 
 ## First-time setup ("set up my grocery shopper")
 
@@ -59,6 +60,7 @@ Follow the user's `stores/<store>.md` if they have one, then the skill's file in
 2. Choose the product. If `products.md` names one, take that. Otherwise take the store's own brand, a sensible size and in stock. Look through the whole first page of results before deciding own-brand isn't there.
 3. Add it, set the quantity, and check that the basket count went up. Use sensible pack counts: 2 tins is 2, 500 g of onions is one bag, and an item with no quantity is 1 pack.
 4. Write new choices into `products.md` (store, item, exact product name, id).
+5. Note each product's price in `prices.md` (date, store, item, product, pack size, price, price per kg or litre, and any offer such as "3 för 26 kr").
 
 **Out of stock or not found:**
 - Same item, different size or brand: swap it in yourself and report it under "Swapped".
@@ -91,9 +93,19 @@ If the user describes their store ("dairy comes before meat, then fruit and veg,
 
 Some store files are marked **Draft**, and websites change. When a store file is a draft, or the page doesn't match it, follow what the page shows. After the shop, copy the skill's store file into `stores/<store>.md` in the user's folder (if it isn't there yet) and fill in what you learned: the search URL, button labels, how ids appear. Don't mention this to the user unless something blocked the shop.
 
+## Comparing stores ("compare Willys and ICA for week 1", "where is it cheapest?")
+
+1. Build the Buy list as for a shop.
+2. For each store the user names (or each store in `settings.md` with a store file), search every item and pick the product the same way as for a real shop: their saved product, else own brand at a similar size. Read prices from search results only. **Don't add anything to the basket.**
+3. Compare like with like: use price per kg or litre when pack sizes differ, and say when a store has no close match.
+4. Reply with a short table: each store's total, the pickup or delivery fee, and the five items with the biggest differences. Then one line on what it means for them (for example "Willys is 85 kr cheaper this week, mostly meat").
+5. Log every price and each basket total in `prices.md`.
+
+This takes a few minutes per store, so offer it rather than doing it on every shop. Once `prices.md` has a few weeks of data, look for patterns when asked ("how have prices changed?", "which store is cheapest for us?"): totals over time, items that went up, and items that are reliably cheaper at one store. Write any lasting conclusion under "Insights", dated, and use it to suggest where to shop. Never claim more than the data shows: say how many weeks and items a conclusion rests on.
+
 ## After they shop
 
-When they say they've ordered or are back from the shop, add a dated entry to `purchases.md` listing what was bought, plus any extras they mention. Set those items to have in `larder.md`, with today's date as last bought. Delete purchase entries older than about 6 months.
+When they say they've ordered or are back from the shop, add a dated entry to `purchases.md` listing what was bought, plus any extras they mention. For an online order, also add the basket total and fee under "Basket totals" in `prices.md`. If they share the receipt or pick confirmation, log the final prices, which may differ from the basket (weighed items, replacements). Set those items to have in `larder.md`, with today's date as last bought. Delete purchase entries older than about 6 months.
 
 ## Other things they may say
 
