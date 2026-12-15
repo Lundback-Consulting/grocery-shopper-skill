@@ -28,6 +28,7 @@ The user's own data lives in a folder on their computer, usually called **Grocer
 - `products.md`: the product chosen for each item at each store, with its id where the store has one, plus the "Never swap" list.
 - `purchases.md`: what was bought, newest first. Keep about 6 months.
 - Optionally, `layouts/<store>.md` in the user's folder: their own store layout, which takes priority over the one shipped with the skill.
+- Optionally, `stores/<store>.md` in the user's folder: notes on how the store's website works, which take priority over the skill's store file (see "Store notes").
 
 Read the user's files at the start of every shop, and keep them up to date, so each shop can be a fresh, short chat. Keep only what helps future shops. Don't write chat summaries or one-off details into the files.
 
@@ -50,7 +51,9 @@ Read the user's files at the start of every shop, and keep them up to date, so e
 
 ### Delivery: fill the online basket
 
-Follow the store's file in `stores/` for URLs, button names and quirks. For each Buy item:
+This covers home delivery and click and collect (pickup) alike: the basket is the same, only the user's choice at checkout differs.
+
+Follow the user's `stores/<store>.md` if they have one, then the skill's file in `stores/`, for URLs, button names and quirks. For each Buy item:
 
 1. If `products.md` has a product for this store, go to it (by id if the store file says how, otherwise by searching its exact name). Otherwise search for the item in the store's language. For example, at a Swedish store, search "krossade tomater" for chopped tomatoes.
 2. Choose the product. If `products.md` names one, take that. Otherwise take the store's own brand, a sensible size and in stock. Look through the whole first page of results before deciding own-brand isn't there.
@@ -83,6 +86,10 @@ Browser rules: never empty the basket; to remove one item, use its own remove or
 5. If an item doesn't fit any section, put it under "Other" at the end, and add it to the user's layout file once they say where it lives in the store.
 
 If the user describes their store ("dairy comes before meat, then fruit and veg, then the pantry aisles"), write or update `layouts/<store>.md` in **their** folder.
+
+### Store notes
+
+Some store files are marked **Draft**, and websites change. When a store file is a draft, or the page doesn't match it, follow what the page shows. After the shop, copy the skill's store file into `stores/<store>.md` in the user's folder (if it isn't there yet) and fill in what you learned: the search URL, button labels, how ids appear. Don't mention this to the user unless something blocked the shop.
 
 ## After they shop
 
