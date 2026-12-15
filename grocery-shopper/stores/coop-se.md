@@ -1,6 +1,6 @@
 # Coop (Sweden)
 
-**Draft.** Written from Coop's public help pages in December 2026, before a full test run. Parts marked *(confirm)* need checking on the first shop: follow what the page shows, then save what you learned to `stores/coop-se.md` in the user's folder (see "Store notes" in SKILL.md).
+Tested in Claude's built-in browser in December 2026 (store chooser, pickup times, search, add, quantity) while signed out. Parts marked *(confirm)* weren't tested yet: follow what the page shows, then save what you learned to `stores/coop-se.md` in the user's folder (see "Store notes" in SKILL.md).
 
 - **Website:** https://www.coop.se/handla/
 - **Country / language:** Sweden, Swedish. Search in Swedish; prices in SEK.
@@ -10,7 +10,8 @@
 
 ## Choosing a store for pickup
 - In the header, "Sortiment visas för: … Ändra" opens the chooser. Enter a postcode, then the **"Hämta i butik"** tab lists nearby pickup stores and how each hands over ("Hämta med bil", "Hämta i skåp" or "Hämta i butik"). The user picks the store themselves.
-- Example, Västerås (December 2026): Coop Pilgatan (by car) and Stora Coop Stenby (lockers). Home delivery was 129 kr per slot.
+- Example, Västerås (December 2026): Coop Pilgatan (by car, 39 kr, two-hour slots 10–20) and Stora Coop Stenby (lockers). Home delivery was 129 kr per slot.
+- Choosing a pickup store shows its times ("Välj tid"). Look only; close the panel without picking a time. The user books it at checkout.
 
 ## Signing in
 - The user signs in themselves, with BankID or their Coop account *(confirm)*. Never type a personnummer or password.
@@ -18,15 +19,21 @@
 - The user chooses their pickup store themselves, once. Note it in `settings.md`.
 
 ## Searching
-- Use the site's search box *(confirm a search URL that can be opened directly and record it here)*.
+- Type in the header box "Sök bland tusentals varor" and press Enter: results appear in an overlay, with "Visa alla varor (N)" linking to the full results page `https://www.coop.se/handla/sok/?q=<words>` (spaces as `+`). Opening that URL directly may be refused by the browser; typing in the box works.
 - Own brand: "Coop" (also "Änglamark" for organic and "X-tra" for budget). Pick plain "Coop" unless `products.md` says otherwise.
+- Prices show member prices ("Medlemspris") and offers like "3 för 26 kr".
 
 ## Adding to the basket
-- Use the product's add ("Köp" or "+") button, then "+" and "−" for quantity *(confirm labels)*.
+- Add button: **"Lägg i varukorg, <product name>"**. It works while signed out *(confirm that the basket carries over when the user signs in)*.
+- After adding: **"Öka antal av <product name> i varukorgen"** (+), **"Minska antal av <product name> i varukorgen"** (−), and a number box.
+- Header: **"Varukorg med N varor"**. Check it after each add.
 - Never confirm anything that empties the basket ("Töm varukorgen").
 
+## Product ids
+- Product pages end in the barcode (EAN): `/handla/varor/<category path>/<name-slug>-<EAN>`, e.g. `.../krossade-tomater-7340191170414`. Store the exact name and the EAN in `products.md`.
+
 ## Basket check
-- Open the basket ("Varukorg") and compare it with the list before replying.
+- Open the header "Varukorg" button and compare it with the list before replying *(confirm the basket page)*.
 
 ## Pickup day (for the user, not Claude)
 - Coop sends an SMS on the day with the pickup time. The user replies to it on arrival, from the phone number on the order, and staff bring the order out. ID may be needed for invoice payment or age-restricted items.

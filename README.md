@@ -30,7 +30,7 @@ For online shopping you need the **Claude desktop app** (Mac or Windows), becaus
 | Sainsbury's | UK | Yes | Default order |
 | ICA | Sweden | Yes, delivery or pickup (tested Dec 2026) | Default order |
 | ICA Maxi Hälla, Västerås | Sweden | Home delivery only | Yes (draft) |
-| Coop | Sweden | Yes, delivery or pickup (draft) | Default order |
+| Coop | Sweden | Yes, delivery or pickup (tested Dec 2026) | Default order |
 
 Any store works for in-store lists: Claude uses a default aisle order, and saves your own store's order once you describe it ("dairy comes first, then meat, then fruit and veg").
 
