@@ -34,7 +34,7 @@ For online shopping you need the **Claude desktop app** (Mac or Windows), becaus
 
 Any store works for in-store lists: Claude uses a default aisle order, and saves your own store's order once you describe it ("dairy comes first, then meat, then fruit and veg").
 
-To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, fill it in, and open a pull request. "Draft" store files haven't had a full test run yet: Claude checks them against the website and keeps its own notes in your folder. Lidl (Sweden) is next.
+To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, fill it in, and open a pull request. "Draft" store files haven't had a full test run yet: Claude checks them against the website and keeps its own notes in your folder. Lidl Sweden has no online grocery shop (December 2026), so it can only be used for in-store lists.
 
 ## What it will and won't do
 

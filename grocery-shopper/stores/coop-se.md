@@ -6,11 +6,15 @@
 - **Country / language:** Sweden, Swedish. Search in Swedish; prices in SEK.
 - **Online basket:** supported. Home delivery, or pickup at the store: inside the store, by car at marked parking bays or a drive-through, or from chilled lockers. Which ones a store offers varies.
 - **Fees:** the pickup fee and minimum order depend on the store and the time slot. Some stores waive the fee above 2,000 kr (2,500 kr at Coop Väst).
-- **Last checked:** December 2026 (public help pages only).
+- **Last checked:** December 2026 (public help pages, plus the store chooser in Claude's browser).
+
+## Choosing a store for pickup
+- In the header, "Sortiment visas för: … Ändra" opens the chooser. Enter a postcode, then the **"Hämta i butik"** tab lists nearby pickup stores and how each hands over ("Hämta med bil", "Hämta i skåp" or "Hämta i butik"). The user picks the store themselves.
+- Example, Västerås (December 2026): Coop Pilgatan (by car) and Stora Coop Stenby (lockers). Home delivery was 129 kr per slot.
 
 ## Signing in
 - The user signs in themselves, with BankID or their Coop account *(confirm)*. Never type a personnummer or password.
-- Cookie banner: choose the option that allows only necessary cookies *(confirm the label)*.
+- Cookie banner: **"Endast nödvändiga cookies"**.
 - The user chooses their pickup store themselves, once. Note it in `settings.md`.
 
 ## Searching
