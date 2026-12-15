@@ -2,7 +2,7 @@
 
 Turn your meal plan into the weekly shop. Say **"do the shop for week 1"** and Claude either:
 
-- **fills your online basket** at the supermarket, in Claude's built-in browser, ready for you to review and check out yourself, or
+- **fills your online basket** at the supermarket, in Claude's built-in browser, for home delivery or click and collect, ready for you to review and check out yourself, or
 - **writes a shopping list in the order you walk round your store**, as a checklist for your phone.
 
 It remembers what's in your larder, asks before buying things you probably have, suggests top-ups (toilet roll, mustard), and keeps a record of what you bought, so each shop is a short, fresh chat.
@@ -28,11 +28,14 @@ For online shopping you need the **Claude desktop app** (Mac or Windows), becaus
 | Store | Country | Online basket | In-store layout |
 |-------|---------|---------------|-----------------|
 | Sainsbury's | UK | Yes | Default order |
-| ICA Maxi Hälla, Västerås | Sweden | Not yet | Yes (draft) |
+| ICA | Sweden | Yes, delivery or pickup (tested Dec 2026) | Default order |
+| ICA Maxi Hälla, Västerås | Sweden | Home delivery only | Yes (draft) |
+| Coop | Sweden | Yes, delivery or pickup (tested Dec 2026) | Default order |
+| Willys (and Hemköp, same platform) | Sweden | Yes, delivery or pickup (tested Dec 2026) | Default order |
 
 Any store works for in-store lists: Claude uses a default aisle order, and saves your own store's order once you describe it ("dairy comes first, then meat, then fruit and veg").
 
-To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, fill it in, and open a pull request. ICA, Coop and Lidl (Sweden) are next.
+To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, fill it in, and open a pull request. "Draft" store files haven't had a full test run yet: Claude checks them against the website and keeps its own notes in your folder. Lidl Sweden has no online grocery shop (December 2026), so it can only be used for in-store lists.
 
 ## What it will and won't do
 
