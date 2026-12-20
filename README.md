@@ -37,7 +37,7 @@ For online shopping you need the **Claude desktop app** (Mac or Windows), becaus
 
 Any store works for in-store lists: Claude uses a default aisle order, and saves your own store's order once you describe it ("dairy comes first, then meat, then fruit and veg").
 
-To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, fill it in, and open a pull request. "Draft" store files haven't had a full test run yet: Claude checks them against the website and keeps its own notes in your folder. Lidl Sweden has no online grocery shop (December 2026), so it can only be used for in-store lists.
+To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, fill it in, and open a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)). "Draft" store files haven't had a full test run yet: Claude checks them against the website and keeps its own notes in your folder. Lidl Sweden has no online grocery shop (December 2026), so it can only be used for in-store lists.
 
 ## What it will and won't do
 
@@ -50,6 +50,14 @@ To add a store for online shopping, copy `grocery-shopper/stores/_template.md`, 
 This is an unofficial, personal project. It is not affiliated with, endorsed by or sponsored by Sainsbury's, ICA, Coop, Lidl or Anthropic. Store names are used only to describe compatibility.
 
 Use it only on your own account, for your own household's shopping, and follow your store's terms of use. Don't share your password with anyone, including other people's accounts. Stores can change their websites at any time, which may break the online part. Nothing here is legal advice.
+
+## Contributing
+
+New stores, layouts and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## Maintainer
+
+Maintained by Anders Lundbäck ([@anderslundback](https://github.com/anderslundback)), who reviews every pull request.
 
 ## Credits
 
