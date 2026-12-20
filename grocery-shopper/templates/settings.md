@@ -2,7 +2,7 @@
 
 Claude fills this in during setup. Examples in brackets.
 
-- Household: (2 adults, 2 children aged 8 and 5)
+- Household: (2 adults, 1 child aged 10)
 - Language: (English)
 - Country: (United Kingdom)
 - Stores: (sainsburys-uk)
